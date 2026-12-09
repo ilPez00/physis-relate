@@ -39,8 +39,9 @@ not DELETE + INSERT).
 Prerequisites:
 - Rust 1.88+ (`rustup update`)
 - Relate CLI (`curl -sSfL https://relatedb.ai/install.sh | bash`)
-- physis-core v0.2.0 binary, built from [physis-core](https://github.com/ilPez00/physis-core)
-  (Apache-2.0):
+- a physis-core binary, built from [physis-core](https://github.com/ilPez00/physis-core)
+  (Apache-2.0; 0.4.0 on crates.io at 2026-12-09, and the committed fixture plus
+  the numbers below were produced with v0.2.0 — re-measure before quoting them):
 
 ```bash
 git clone https://github.com/ilPez00/physis-core
@@ -242,8 +243,8 @@ session, and a local developer query without coordination.
 
 ## Measured results (reproducible)
 
-Run `physis-relate demo` to reproduce. These numbers are from the current
-binary on 2026-11-26:
+Run `physis-relate demo` to reproduce. These numbers are from the binary in use
+on 2026-11-26 (physis-core v0.2.0); they are not re-measured against 0.4.0:
 
 | Step | Result |
 |---|---|
