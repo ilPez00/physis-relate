@@ -243,21 +243,24 @@ session, and a local developer query without coordination.
 
 ## Measured results (reproducible)
 
-Run `physis-relate demo` to reproduce. These numbers are from the binary in use
-on 2026-11-26 (physis-core v0.2.0); they are not re-measured against 0.4.0:
+Run `physis-relate demo` to reproduce. The 2026-11-26 numbers came from the
+binary built then (physis-core v0.2.0); re-measured 2026-12-10 on the same tree
+(10 nodes, 21 edges, `All 5 steps passed`), with the query scores drifting by
+≤0.005:
 
 | Step | Result |
 |---|---|
 | Scan: 10 sample .rs/.md files → physis-core | 10 coherence nodes loaded (store v2) |
 | Import into Relate | 10 nodes, 0 skipped, 21 SIMILAR_TO edges (kNN), MERGE-safe |
-| Query "coherence" (semantic), top 3 | experiments.rs 0.721 · README.md 0.705 · coherence_query.rs 0.688 |
+| Query "coherence" (semantic), top 3 | experiments.rs 0.720 · README.md 0.700 · coherence_query.rs 0.687 |
 | `similar provenance` | temporal.rs sim=0.987 · coherence_dimensions.rs 0.985 · contradiction.rs 0.985 |
 | Stale check (all fresh) | 10/10 fresh |
-| Stale check (after touching temporal.rs) | `STALE …/temporal.rs (hash changed)` — 9 fresh, 1 stale |
+| Stale check (after touching the lowest-coherence node) | `STALE …/README.md (hash changed)` — 9 fresh, 1 stale (2026-12-10; the 2026-11-26 run touched `temporal.rs`) |
 | Demo verdict | `All 5 steps passed.` |
 
-The demo touches a real fixture source file (`temporal.rs`) and restores it byte
-for byte afterwards. An earlier recording touched `scan-index.json` because a
+The demo touches a real graph node — the one with the lowest coherence score,
+which was `temporal.rs` on 2026-11-26 and `README.md` on 2026-12-10 — and
+restores it byte for byte afterwards. An earlier recording touched `scan-index.json` because a
 `physis-next observe` run had left a `.physis-next/` directory inside the
 fixture tree; that is cleaned and `.physis-next/` is now git-ignored here.
 
